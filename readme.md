@@ -130,6 +130,6 @@ Backup the state of the application by copying the `$DB_DATA_DIRECTORY` and
 `$FILES_DIRECTORY` directories. If you followed the above procedure, both are
 contained in the `/data` folder.
 
-An example script is provided in `backup.sh`, which can be placed in the
+An example script is provided in `follow-backup`, which can be placed in the
 `/etc/cron.daily` folder of your machine. Make sure to have the `zip` utility
 installed and to adjust the paths.
