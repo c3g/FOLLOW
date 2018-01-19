@@ -14,6 +14,7 @@ import Label from './Label'
 import Modal from './Modal'
 import Sample from './Sample'
 import Spinner from './Spinner'
+import Title from './Title'
 import EditableLabel from './EditableLabel'
 
 
@@ -28,9 +29,13 @@ class Index extends React.Component {
 
     return (
       <Modal width='900px' height='60%' open={!isLoggedIn} showHeader={false}>
-        <div className='vbox fill full'>
+        <div className='vbox fill full padded'>
 
-          <h1 className='hcenter'>Tracking app</h1>
+          <h1 className='hcenter'>
+            <Title large keepCase muted>
+              GenAP FOLLOW
+            </Title>
+          </h1>
 
           <div className='fill center'>
 

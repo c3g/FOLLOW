@@ -88,6 +88,18 @@ html, body {
   height: 100%;
 }
 
+.padded {
+  padding: 2 * $padding;
+}
+.vpadded {
+  padding-top: 2 * $padding;
+  padding-bottom: 2 * $padding;
+}
+.hpadded {
+  padding-left: 2 * $padding;
+  padding-right: 2 * $padding;
+}
+
 .row {
   display: flex;
   flex-direction: row;
