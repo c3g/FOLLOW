@@ -14,6 +14,12 @@ npm run docker:web # starts app (doesnt run detached)
 
 A more detailed explanation of the setup is desribed in the **Running** section.
 
+**Important**: You can leave the current google oauth config for testing, but it
+will be important that you create your own app if you switch to production. See
+the **Google OAuth** section.
+
+**Note**: when you make changes, rebuild the app with `npm run build:all`.
+
 #### General structure
 ```
 .
@@ -133,3 +139,24 @@ contained in the `/data` folder.
 An example script is provided in `follow-backup`, which can be placed in the
 `/etc/cron.daily` folder of your machine. Make sure to have the `zip` utility
 installed and to adjust the paths.
+
+
+## Google OAuth
+
+To configure the google authentication to work with your domain, you will need
+to follow this procedure:
+
+ - Goto [Google Cloud Console](https://console.cloud.google.com)
+ - Create a new project (top bar maybe?), and give it a name (e.g. `follow-app`)
+ - Enable the **Google+ API**
+ - In the menu, choose **API & Services** > **Credentials**, then on that page
+     choose **Create Credentials** > **OAuth client id**
+    - Set the application name & logo (if applicable)
+    - Select type **Web Application**
+    - Fill the `Name`
+    - Fill the `Authorised JavaScript origins` with, e.g.:
+        `https://YOUR_DOMAIN.com`
+    - Fill the `Authorised redirect URIs` with, e.g.:
+        `https://YOUR_DOMAIN.com/auth/google/callback`
+    - Note your client ID & client secret, and replace those values in the
+        `./data/config/config.js` file.
