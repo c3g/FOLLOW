@@ -18,7 +18,7 @@
     "run:all": "npm run docker:db:daemon && npm run docker:web:daemon",
 
     "docker:db":  "docker-compose run  -v `pwd`/data/db:/var/lib/postgresql/data  db",
-    "docker:web": "docker-compose run  -v `pwd`/config:/usr/etc  -v `pwd`/data/files:/usr/share/app  -p 3001:3001  web",
+    "docker:web": "docker-compose run  -v `pwd`/data/config:/usr/etc  -v `pwd`/data/files:/usr/share/app  -p 3001:3001  web",
 
     "docker:db:daemon":  "docker-compose run  -d  -v `pwd`/data/db:/var/lib/postgresql/data  db",
     "docker:web:daemon": "docker-compose run  -d  -v `pwd`/config:/usr/etc  -v `pwd`/data/files:/usr/share/app  -p 3001:3001  web",
