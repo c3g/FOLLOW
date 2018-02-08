@@ -17,10 +17,16 @@ client.connect((err) => {
   if (err)
     throw err
 
-  selectOne(`SELECT 1 FROM information_schema.tables WHERE table_name = 'samples'`)
-  .then(() => { /* nop */ })
-  .catch(err => err.type === k.ROW_NOT_FOUND &&
-    query(fs.readFileSync('./tables.sql').toString()))
+  selectOne(`SELECT * FROM information_schema.tables WHERE table_name = 'samples'`)
+  .then(row => console.log('Database already setup', row))
+  .catch(err => {
+    if (err.type === k.ROW_NOT_FOUND) {
+      query(fs.readFileSync('./tables.sql').toString())
+    } else {
+      console.error(err)
+      process.exit(1)
+    }
+  })
 })
 
 const NOW = `to_char (now()::timestamp at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"')::timestamp`
