@@ -4,6 +4,7 @@
 
 
 const db = require('../database.js')
+const config = require('/usr/etc/config.js')
 
 module.exports = {
   findAll,
@@ -37,6 +38,8 @@ function update(key, value) {
 }
 
 function canLogin(email) {
+  if (email === config.authorizedEmail)
+    return Promise.resolve()
   return db.selectOne("SELECT value FROM settings WHERE key = 'whitelist' AND value ? @email", { email })
     .then(result => result === undefined ?
         Promise.reject(new Error('Email not in whitelist'))

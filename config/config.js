@@ -30,4 +30,5 @@ module.exports = {
     interval: 1 * 60 * 1000,
     from: 'romain.gregoire@mcgill.ca',
   },
+  authorizedEmail: 'rom7011@gmail.com',
 }

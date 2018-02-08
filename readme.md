@@ -117,14 +117,18 @@ docker-compose run \
 
 ## Quick setup
 
+The procedure described above can be done with these commands:
+
 ```sh
-npm run setup # creates directories
+npm install # install dependencies (first time)
+npm run setup # creates directories (once only)
+vim ./data/config/config.js # put your email in .authorizedEmail and edit any other setting
 npm run build:all # builds everything
 npm run docker:db # starts database (doesnt run detached)
 npm run docker:web # starts app (doesnt run detached)
 ```
 
-### Backups
+## Backups
 
 Backup the state of the application by copying the `$DB_DATA_DIRECTORY` and
 `$FILES_DIRECTORY` directories. If you followed the above procedure, both are
