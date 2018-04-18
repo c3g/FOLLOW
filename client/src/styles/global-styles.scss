@@ -60,8 +60,8 @@ html, body {
 .flex-fill>* {
   flex: 1 1 auto;
   min-width: -webkit-max-content !important;;
-  min-width: -moz-max-content !important;;
-  min-width: max-content !important;;
+  min-width:    -moz-max-content !important;;
+  min-width:         max-content !important;;
 }
 .text-center {
   text-align: center !important;
@@ -1147,8 +1147,8 @@ $step-width: 40px;
 
   padding: 2 * $padding;
 
-  min-height: 200px;
-  max-height: 400px;
+  min-height: 250px;
+  max-height: 450px;
 
   //width: 800px;
   //margin-right: 100px;

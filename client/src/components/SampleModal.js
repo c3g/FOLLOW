@@ -334,11 +334,21 @@ class SampleModal extends React.Component {
                 </Dropdown>
               </div>
 
-              <EditableText
-                placeHolder='Enter sample notes...'
-                value={sample.data.notes}
-                onEnter={this.setNotes}
-              />
+              <div className='hbox'>
+                <div className='fill'>
+                  <EditableText
+                    placeHolder='Enter sample notes...'
+                    value={sample.data.notes}
+                    onEnter={this.setNotes}
+                  />
+                </div>
+
+                <div className='hpadded'>
+                  <Button error onClick={this.onClickDelete} >
+                    Delete Sample
+                  </Button>
+                </div>
+              </div>
 
               { /* Steps Button Bar */ }
               <div className='ButtonBar'>
@@ -583,14 +593,6 @@ class SampleModal extends React.Component {
                       </div>
                     }
                   />
-                </div>
-
-                <div className='row'>
-                  <Button error
-                    onClick={this.onClickDelete}
-                  >
-                    Delete Sample
-                  </Button>
                 </div>
 
               </div>
