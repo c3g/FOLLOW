@@ -1,6 +1,12 @@
 
 # Follow
 
+## Requirements
+
+ - docker
+ - docker-compose
+ - nodejs >= 8.x
+
 ## Quick setup
 
 ```sh
