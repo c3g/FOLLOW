@@ -68,7 +68,7 @@ function apiProtected(req, res, next) {
   const password = req.get('x-password')
 
   if (username === 'system' && password) {
-    return User.findById(username)
+    return User.findByName(username)
     .then(user => user.password === password ? Promise.resolve(user) : Promise.reject())
     .then(user => {
       req.user = user
