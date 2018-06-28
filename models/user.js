@@ -10,6 +10,7 @@ module.exports = {
   findAll,
   findById,
   findByGoogleId,
+  findByName,
   update,
   create,
 }
