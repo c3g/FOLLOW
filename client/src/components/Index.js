@@ -31,11 +31,9 @@ class Index extends React.Component {
       <Modal width='900px' height='60%' open={!isLoggedIn} showHeader={false}>
         <div className='vbox fill full padded'>
 
-          <h1 className='hcenter'>
-            <Title large keepCase muted>
-              GenAP FOLLOW
-            </Title>
-          </h1>
+          <Title huge keepCase muted className='hcenter'>
+            GenAP FOLLOW
+          </Title>
 
           <div className='fill center'>
 
