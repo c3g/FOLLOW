@@ -13,8 +13,8 @@ services:
     ports:
       - '3001:3001'
     volumes:
-      - ./config:/usr/etc/follow
       - ./data/files:/usr/share/follow
+      - ./config:/usr/etc/follow
     links:
       - db
     environment:
