@@ -70,7 +70,7 @@ class IntervalInput extends React.Component {
 
     const inputClassName = classname('IntervalInput', className)
 
-    let inputValue = value ? value : defaultValue ? defaultValue : this.state.value
+    let inputValue = value || this.state.value || defaultValue
     let hasError = !Interval.isValid(inputValue)
 
     if (valueInProps && this.props.value === undefined) {
