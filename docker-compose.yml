@@ -12,6 +12,9 @@ services:
     build: .
     ports:
       - '3001:3001'
+    volumes:
+      - ./config:/usr/etc/follow
+      - ./data/files:/usr/share/follow
     links:
       - db
     environment:
@@ -19,5 +22,5 @@ services:
       PGDATABASE: postgres
       PGUSER: postgres
       PGPASSWORD: postgres
-      FILES_DIRECTORY: /usr/share/app
+      FILES_DIRECTORY: /usr/share/follow
     command: ["sh", "-c", "sleep 3; npm run start"]

@@ -6,7 +6,7 @@
 const path = require('path')
 const { readFile, writeFile, unlink, copyFile } = require('../helpers/fs-promise.js')
 const db = require('../database.js')
-const config = require('/usr/etc/config.js')
+const config = require('/usr/etc/follow/config.js')
 
 module.exports = {
   findAll,
@@ -57,18 +57,21 @@ function create(entry, fileOrPath) {
         @mime,
         @name
       )`, entry)
-    .then(id =>
-      (targetPath => (
+    .then(id => {
+      const targetPath = path.join(config.paths.files, id.toString())
+
+      const action =
         fileOrPath instanceof Buffer ?
-        writeFile(targetPath, fileOrPath) :
-        copyFile(fileOrPath, targetPath)
-        .then(() => {
-          unlink(fileOrPath).catch(console.error)
-          return Promise.resolve()
-        })
-      ))(/* targetPath = */ path.join(config.paths.files, id.toString()))
-      .then(() => findById(id))
-    )
+          writeFile(targetPath, fileOrPath) :
+          copyFile(fileOrPath, targetPath)
+          .then(() => {
+            unlink(fileOrPath).catch(console.error)
+            return Promise.resolve()
+          })
+
+      console.log(id)
+      return action.then(() => findById(id))
+    })
 }
 
 module.exports.delete = function(id) {

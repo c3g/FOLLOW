@@ -129,8 +129,8 @@ docker-compose run \
 
 docker-compose run \
   -d \
-  -v $CONFIG_DIRECTORY:/usr/etc \
-  -v $FILES_DIRECTORY:/usr/share/app \
+  -v $CONFIG_DIRECTORY:/usr/etc/follow \
+  -v $FILES_DIRECTORY:/usr/share/follow \
   -p $PORT:3001 \
   web
 ```
