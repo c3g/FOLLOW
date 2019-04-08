@@ -48,13 +48,6 @@ function sendAlertEmail(sample, step) {
   return Settings.findByKey('alertEmails')
     .then(to => {
 
-      History.create({
-        sampleId: sample.id,
-        stepIndex: stepIndex,
-        userId: null,
-        description: `Sent alert email${to.length > 1 ? 's' : ''} to ${to.join(', ')}`
-      })
-
       return sendEmail({
         from: config.alertEmail.from,
         to: to,
@@ -66,6 +59,17 @@ function sendAlertEmail(sample, step) {
         </p>
         `
       })
+    })
+    .then(details => {
+
+      History.create({
+        sampleId: sample.id,
+        stepIndex: stepIndex,
+        userId: null,
+        description: `Sent alert email${to.length > 1 ? 's' : ''} to ${to.join(', ')}`
+      })
+
+      return details
     })
 }
 
